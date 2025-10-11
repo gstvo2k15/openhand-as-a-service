@@ -9,6 +9,7 @@ __pycache__/
 
 # 🚀 Virtual Environment (venv)
 test/
+openhand/
 wintel/
 venv/
 .env/
