@@ -48,5 +48,25 @@ python main.py
 - Pillow
 - Pygame
 
+
+### Windows Setup and Execution
+1️⃣ Create and activate a virtual environment
+
+```bash
+python -m venv openhand
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+.\openhand\Scripts\Activate.ps1
+```
+
+2️⃣ Install dependencies
+`pip install pillow pygame`
+
+3️⃣ Run the program
+`python main.py`
+
+4️⃣ Exit the environment when finished
+`deactivate`
+
+
 ## License
 MIT License.
