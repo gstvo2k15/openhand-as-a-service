@@ -48,24 +48,76 @@ def show_meme(image_name):
 
 
 def launch_gui():
-    """Start the main window and render all buttons."""
+    """Start main GUI window."""
     root = tk.Tk()
     root.title("Openhand as a Service")
+    root.geometry("1600x900")
 
-    label = tk.Label(
-        root, text="Select a corporate nonsense action:", font=("Arial", 14)
+    left_frame = tk.Frame(root, width=520)
+    left_frame.pack(side="left", fill="y", padx=30, pady=30)
+    left_frame.pack_propagate(False)
+
+    right_frame = tk.Frame(root)
+    right_frame.pack(side="right", fill="both", expand=True, padx=20, pady=20)
+
+    image_label = tk.Label(right_frame)
+    image_label.pack(expand=True)
+
+    hide_job = None
+
+    def clear_meme():
+        """Clear displayed meme."""
+        image_label.config(image="")
+        image_label.image = None
+
+    def update_meme(image_name):
+        """Update meme image, play sound, and hide it after five seconds."""
+        nonlocal hide_job
+
+        meme_path = os.path.join(ASSETS_DIR, image_name)
+
+        if not os.path.exists(meme_path):
+            messagebox.showerror("Error", f"Image not found: {image_name}")
+            return
+
+        if hide_job is not None:
+            root.after_cancel(hide_job)
+
+        img = Image.open(meme_path)
+        img.thumbnail((1000, 800))
+
+        photo = ImageTk.PhotoImage(img)
+
+        image_label.config(image=photo)
+        image_label.image = photo
+
+        play_sound()
+
+        hide_job = root.after(5000, clear_meme)
+
+    title = tk.Label(
+        left_frame,
+        text="Select a corporate nonsense action:",
+        font=("Arial", 24, "bold"),
+        wraplength=460,
+        justify="center",
     )
-    label.pack(pady=20)
+    title.pack(pady=(10, 40))
 
     for action in ACTIONS:
         btn = tk.Button(
-            root,
+            left_frame,
             text=action["text"],
-            width=80,
-            height=2,
-            bg="lightgrey",
-            command=lambda img=action["image"]: show_meme(img),
+            font=("Arial", 15, "bold"),
+            wraplength=430,
+            justify="left",
+            anchor="w",
+            height=5,
+            width=42,
+            padx=18,
+            pady=14,
+            command=lambda img=action["image"]: update_meme(img),
         )
-        btn.pack(pady=5)
+        btn.pack(fill="x", pady=12)
 
     root.mainloop()

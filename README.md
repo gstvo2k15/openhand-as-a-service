@@ -4,6 +4,9 @@ A satirical Python GUI project mocking typical corporate nonsense actions.
 
 Each button represents an absurd IT decision. When clicked, it opens a José Mota meme (JPEG) and plays a sound effect.
 
+![Alt text](openhand_project.png)
+
+
 ## Features
 - GUI built with Tkinter
 - Simple modular structure
