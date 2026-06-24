@@ -9,12 +9,12 @@ ACTIONS = [
         "image": "mota1.jpeg",
     },
     {
-        "text": "Raise a P1 incident because of a development server.",
+        "text": "Raise a P1 incident for a development server.",
         "image": "mota2.jpeg",
     },
     {
         "text": (
-            "Blame a database connection failure on a patch applied "
+            "Blame a database connection failure on a patch applied"
             "one month ago."
         ),
         "image": "mota3.jpeg",
